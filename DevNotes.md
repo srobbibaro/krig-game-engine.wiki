@@ -1,61 +1,61 @@
-11/23/08 ~ Steve
+### 11/23/08 ~ Steve
 lua Math Library Reference: http://lua-users.org/wiki/MathLibraryTutorial
 
-11/24/08 ~ Steve 
+### 11/24/08 ~ Steve 
 lua Language Reference: http://www.lua.org/pil/
 
-11/30/08 ~ Steve
+### 11/30/08 ~ Steve
 To convert old terrain format to new terrain format the light direction vector must be removed from the terrain definition file. (4th, 5th, and 6th values from beginning.)
 
-12/2/08 ~ Steve
+### 12/2/08 ~ Steve
 C++ Programming Style Guidelines: http://geosoft.no/development/cppstyle.html
 
-12/3/08 ~ Steve
-Camera Controls:
-    a,A: move camera 4 left; move camera 2 and 3 along negative X-axis        
-    s,S: move camera 4 right; move camera 2 and 3 along positive X-axis
-    d,D: move camera 4 backward; move camera 2 and 3 along positive Z-axis
-    w,W: move camera 4 forward; move camera 2 and 3 along negative Z-axis
-    r,R: move camera 4 up; move camera 2 and 3 along positive Y-axis
-    f,F: move camera 4 down; move camera 2 and 3 along negative Y-axis
-    z,Z: point camera 4 looking down negative Z-axis    
-    1  : select camera 1 (main game camera)
-    2  : select camera 2 (overhead view, can only move along terrain editing grid)
-    3  : select camera 3 (normal view, can only move along terrain editing grid)
-    4  : select camera 4 (free roaming camera)
+### 12/3/08 ~ Steve
+#### Camera Controls:
+    * a,A: move camera 4 left; move camera 2 and 3 along negative X-axis        
+    * s,S: move camera 4 right; move camera 2 and 3 along positive X-axis
+    * d,D: move camera 4 backward; move camera 2 and 3 along positive Z-axis
+    * w,W: move camera 4 forward; move camera 2 and 3 along negative Z-axis
+    * r,R: move camera 4 up; move camera 2 and 3 along positive Y-axis
+    * f,F: move camera 4 down; move camera 2 and 3 along negative Y-axis
+    * z,Z: point camera 4 looking down negative Z-axis    
+    * 1  : select camera 1 (main game camera)
+    * 2  : select camera 2 (overhead view, can only move along terrain editing grid)
+    * 3  : select camera 3 (normal view, can only move along terrain editing grid)
+    * 4  : select camera 4 (free roaming camera)
 
-Terrain Editing Controls:
-    o,O: output terrain file (save terrain to ./terrains/new_terrain.txt)
-    u  : undo last terrain color change only 
-    U  : undo last terrain height, type and color change
-    p  : paint only the select terrain color
-    P  : paint terrain height, color, and type
-    h  : decrease terrain height at coordinates by .05 units
-    H  : increase terrain height at coordinates by .05 units
-    0  : set terrain height at coordinates to 0 
-    t:T: change terrain type (land or water)
-    g,G: enable/disable grid
+#### Terrain Editing Controls:
+    * o,O: output terrain file (save terrain to ./terrains/new_terrain.txt)
+    * u  : undo last terrain color change only 
+    * U  : undo last terrain height, type and color change
+    * p  : paint only the select terrain color
+    * P  : paint terrain height, color, and type
+    * h  : decrease terrain height at coordinates by .05 units
+    * H  : increase terrain height at coordinates by .05 units
+    * 0  : set terrain height at coordinates to 0 
+    * t,T: change terrain type (land or water)
+    * g,G: enable/disable grid
 
-Level Editing Controls: 
-    l  : load previous level
-    L  : load next level
-    k,K: reload current level
-    ;  : assign previous loaded script to player
-    :  : assign next loaded script to player  
-    [  : decrease light direction's x value by .1 (normalizes and does not save)
-    {  : increase light direction's x value by .1 (normalizes and does not save)     
-    ]  : decrease light direction's y value by .1 (normalizes and does not save)     
-    }  : increase light direction's y value by .1 (normalizes and does not save)     
-    \  : decrease light direction's z value by .1 (normalizes and does not save)     
-    |  : increase light direction's z value by .1 (normalizes and does not save)     
-    b,B: enable/disable object bounding boxes
-    c,C: enable/disable object control triangles        
+#### Level Editing Controls: 
+    * l  : load previous level
+    * L  : load next level
+    * k,K: reload current level
+    * ;  : assign previous loaded script to player
+    * :  : assign next loaded script to player  
+    * [  : decrease light direction's x value by .1 (normalizes and does not save)
+    * {  : increase light direction's x value by .1 (normalizes and does not save)     
+    * ]  : decrease light direction's y value by .1 (normalizes and does not save)     
+    * }  : increase light direction's y value by .1 (normalizes and does not save)     
+    * \  : decrease light direction's z value by .1 (normalizes and does not save)     
+    * |  : increase light direction's z value by .1 (normalizes and does not save)     
+    * b,B: enable/disable object bounding boxes
+    * c,C: enable/disable object control triangles        
 
 To enable/disable terrain/level editing before building, set EDIT to 1/0 in constants.h
 
-12/8/08 ~ Steve
-KRIG Engine lua scripting functions:
-All Scopes:
+### 12/8/08 ~ Steve
+#### KRIG Engine lua scripting functions:
+##### All Scopes:
     setModel(object_ref, model_name) - returns: n/a
     setScript(object_ref, script_name) - returns: n/a
 
@@ -111,7 +111,7 @@ All Scopes:
 
     addParticleSystem(object_ref, number) - returns: n/a - note: will be changed to use name
 
-Game Level Script Scope Only:
+##### Game Level Script Scope Only:
     setBgMusic(song_name) - returns: n/a
     setSkyBox(color1_red, color1_green, color1_blue, 
               color2_red, color2_green, color2_blue, 
@@ -119,26 +119,26 @@ Game Level Script Scope Only:
     setLightDirection(x, y, z) - returns: n/a
     setTerrain(terrain_name) - returns: n/a
 
-12/10/08 ~ Steve
+### 12/10/08 ~ Steve
 
-New KRIG Engine lua scripting functions:
-    engine_testKeyPressed(object_ref, key_number) - returns: boolean result - note: should be tweaked to not take object_ref in future
-    engine_testKeyReleased(object_ref, key_number) - returns: boolean result - note: should be tweaked to not take object_ref in future
+#### New KRIG Engine lua scripting functions:
+    * engine_testKeyPressed(object_ref, key_number) - returns: boolean result - note: should be tweaked to not take object_ref in future
+    * engine_testKeyReleased(object_ref, key_number) - returns: boolean result - note: should be tweaked to not take object_ref in future
 
-12/11/08 ~ Steve
+### 12/11/08 ~ Steve
 Convert all get* lua functions that return 3 values to return 1 table (vector).
 
-New KRIG Engine lua scripting functions:
-    setScaleRate(object_ref, x, y, z) - returns: n/a
-    getScriptValue(object_ref, variable_name) - returns: value of specified global variable in object_ref's script
-    getTypeId(object_ref) - returns: type id of specified object
-    setTypeId(object_ref, type_id (int)) - returns: n/a
-    vector_getScalar(vector, vector) - returns: float
-    vector_normalize(vector, vector) - returns: vector
-    vector_dotProduct(vector, vector) - returns: float
-    vector_crossProduct(vector, vector) - returns: vector
+#### New KRIG Engine lua scripting functions:
+    * setScaleRate(object_ref, x, y, z) - returns: n/a
+    * getScriptValue(object_ref, variable_name) - returns: value of specified global variable in object_ref's script
+    * getTypeId(object_ref) - returns: type id of specified object
+    * setTypeId(object_ref, type_id (int)) - returns: n/a
+    * vector_getScalar(vector, vector) - returns: float
+    * vector_normalize(vector, vector) - returns: vector
+    * vector_dotProduct(vector, vector) - returns: float
+    * vector_crossProduct(vector, vector) - returns: vector
 
-12/12/08 ~ Steve
+### 12/12/08 ~ Steve
 Engine level script is used for loading levels and handling global user control. The engine level script controls the game's flow.
 
 Added "vector" version of all existing set/add KRIG engine lua functions:
@@ -163,19 +163,20 @@ Added "vector" version of all existing set/add KRIG engine lua functions:
 
     setLightDirectionv(vector) - returns: n/a
 
-12/15/08 ~ Steve
+### 12/15/08 ~ Steve
 Added new KRIG Engine lua scripting functions:
-Engine Level:
+
+#### Engine Level:
     loadLevel(fileName) - returns: n/a
     shutdown() - returns: n/a
     pause() - returns: n/a
 
-Game Level:
+#### Game Level:
     playBgMusic(fileName, repeat) - returns: n/a
     stopBgMusic() - returns: n/a
     pauseBgMusic() - returns: n/a
 
-Object Level:
+#### Object Level:
     getScale() - returns: vector
     getScaleRate() - returns: vector
     addScale() - returns: n/a
@@ -184,49 +185,50 @@ Object Level:
     addScaleRatev() - returns: n/a
 
 Removed KRIG Engine lua scripting functions:
-Game Level:
+
+#### Game Level:
     setBgMusic()
 
-12/16/08 ~ Steve
+### 12/16/08 ~ Steve
 
 OpenGL can now be used in lua scripts to draw objects on the screen. 
 LuaGL Reference: http://luagl.wikidot.com/
 
-New KRIG Engine lua scripting functions:
+#### New KRIG Engine lua scripting functions:
     getLightDirection() - returns: vector
     getFps() - returns: value
     displayText(string, x, y) - returns: n/a
     getCameraId() - returns: currently set camera's ID
 
-10/24/09 ~ Steve
+### 10/24/09 ~ Steve
 
 Install ATI driver on Ubuntu (9.04+): 
     http://tan-com.com/posts/technology/fix-ubuntu-904-ati-driver-issue
 
-4/1/10 ~ Steve
+### 4/1/10 ~ Steve
 
-New KRIG Engine lua scripting functions:
+#### New KRIG Engine lua scripting functions:
     engine_testSpecialKeyPressed(object_ref, key_number) - returns: boolean result - for use with GLUT special keys (ie arrow keys)
     engine_testSpecialKeyReleased(object_ref, key_number) - returns: boolean result - for use with GLUT special keys (ie arrow keys)
 
-4/7/10 ~ Steve
+### 4/7/10 ~ Steve
 
-New KRIG object lua scripting function:
+#### New KRIG object lua scripting function:
     setScriptValue(object_ref, variable_name, value) - sets variable_name to value in script for object_ref 
 
-4/16/10 ~ Steve
+### 4/16/10 ~ Steve
 
-New KRIG object lua scripting functions:
+#### New KRIG object lua scripting functions:
     enableAlwaysLit(object_ref) - object is always fully lit regardless of orientation or light position.
     disableAlwaysLit(object_ref) - shading depends on object's orientation and light position.
 
-6/28/10 ~ Steve
+### 6/28/10 ~ Steve
 
-New KRIG object lua scripting functions:
+#### New KRIG object lua scripting functions:
     orientOnTerrain(object_ref, x_rot, y_rot, z_rot) - set object's height to terrain's height at object's position; orient object sothat it is "setting" on the terrain. x/y/z_rot are used to specify a base rotation for the object. The base rotation is applied before the object is placed on the terrain.
     setHeightFromTerrain(object_ref, offset) - set the object's height to terrain's height at object's position + offset.
 
-New scripting functionality:
+#### New scripting functionality:
     Numeric values placed after the script path in calls to "addObject" will be passed to that object's on_load call after the "this" argument.
 
     Example:
@@ -247,9 +249,9 @@ New scripting functionality:
     Note: Only 8 values can be sent into the on_load function. These values must be numeric. You currently cannot use strings or tables.
     Note: Lua does not enforce that all parameters in the parameter list are defined, so you have to do it.
 
-8/12/10 ~ Steve
+### 8/12/10 ~ Steve
 
-New KRIG object lua scripting function:
+#### New KRIG object lua scripting function:
     camera_getFrutumPlane(n) - return the definition of the specified plane (list containing a, b, c and d where Ax + By + Cz + D = 0). 
                                n must be an integer in [0-6). n specifies the plan number (in relation to the camera) to return: 
                                0 - left, 1 - right, 2 - down, 3 - up, 4 - far, 5 - near.
